@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Vincula • Sign Up</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>/* --- Auth/Profile pages (lightweight, consistent with site) --- */
+.site-header{background:#fff;border-bottom:1px solid rgba(0,0,0,.06);position:sticky;top:0}
+.brand{font-weight:800;font-size:28px;letter-spacing:.3px;text-decoration:none;color:#0e0e10}
+.nav a{padding:8px 10px;border-radius:8px;text-decoration:none;color:#0e0e10}
+.nav a:hover{background:rgba(0,0,0,.05)}
+.auth-grid{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center;padding:40px 0}
+.auth-card{background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:14px;padding:28px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.auth-title{font-size:28px;font-weight:800;margin:0 0 16px}
+.auth-sub{color:#6b7280;margin-bottom:24px}
+.input{width:100%;padding:12px 14px;border:1px solid rgba(0,0,0,.12);border-radius:10px;font-size:15px;background:#fff}
+.input:focus{outline:0;border-color:#111827;box-shadow:0 0 0 3px rgba(17,24,39,.08)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{display:inline-block;padding:12px 14px;border-radius:12px;border:1px solid #111827;background:#111827;color:#fff;font-weight:600;text-decoration:none;text-align:center}
+.btn.secondary{background:#fff;color:#111827}
+.btn.block{display:block;width:100%}
+.muted{color:#6b7280}
+.hr{height:1px;background:rgba(0,0,0,.08);margin:18px 0}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid rgba(0,0,0,.12);font-size:12px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{padding:8px 12px;border:1px solid rgba(0,0,0,.12);border-radius:10px;background:#fff;cursor:pointer}
+.tab.active{background:#111827;color:#fff;border-color:#111827}
+.form-grid{display:grid;gap:14px}
+.helper{font-size:12px;color:#6b7280}
+footer.small{padding:20px 0;color:#6b7280;text-align:center}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.flex{display:flex}.between{justify-content:space-between}.center{align-items:center}
+label{font-weight:600;font-size:14px;margin-bottom:6px;display:block}
+small.note{display:block;margin-top:6px;color:#6b7280}
+</style>
+</head>
+<body>
+  <header class="site-header">
+  <div class="container flex between center">
+    <a class="brand" href="index.html">VINCULA</a>
+    <nav class="nav">
+      <a href="about.html">About</a>
+      <a href="help.html">Help</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="container auth-grid">
+    <section>
+      <h1 class="auth-title">Create your Vincula account</h1>
+      <p class="auth-sub">Choose your role to personalize your experience from day one.</p>
+    </section>
+
+    <aside class="auth-card">
+      <form id="signup-form" class="form-grid">
+        <div class="row">
+          <div>
+            <label for="first">First name</label>
+            <input id="first" name="first" class="input" required/>
+          </div>
+          <div>
+            <label for="last">Last name</label>
+            <input id="last" name="last" class="input" required/>
+          </div>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" class="input" required/>
+        </div>
+        <div class="row">
+          <div>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" class="input" required/>
+            <small class="note">8+ characters</small>
+          </div>
+          <div>
+            <label for="confirm">Confirm</label>
+            <input id="confirm" name="confirm" type="password" class="input" required/>
+          </div>
+        </div>
+        <div>
+          <label>I'm signing up as</label>
+          <div class="tabs" role="tablist">
+            <button class="tab active" type="button" data-role="student">Student</button>
+            <button class="tab" type="button" data-role="professor">Professor / Researcher</button>
+          </div>
+          <input type="hidden" name="role" id="role" value="student"/>
+        </div>
+        <button class="btn block" type="submit">Create account</button>
+        <p class="muted" style="margin-top:10px">Already have an account? <a href="login.html">Log in</a></p>
+      </form>
+    </aside>
+  </main>
+  <footer class="container small">© 2025 Vincula</footer>
+  <script>
+    document.querySelectorAll('.tab').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('role').value = btn.dataset.role;
+      });
+    });
+    document.getElementById('signup-form').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      // fake save and go to role-based profile setup
+      const role = document.getElementById('role').value;
+      const params = new URLSearchParams({ role });
+      window.location.href = 'profile-setup.html?' + params.toString();
+    });
+  </script>
+  <script defer src="menu.js"></script>
+</body>
+</html>

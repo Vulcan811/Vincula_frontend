@@ -1,0 +1,246 @@
+:root{
+  --bg:#f7f7f8;
+  --text:#0e0e10;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --accent:#111827;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:1px solid var(--border);background:var(--text);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600}
+button.ghost{background:#fff;color:var(--text);}
+input, textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--text);outline:none}
+.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:6px 10px;font-size:12px;margin:4px 6px 0 0;color:var(--muted);background:#fff}
+.container{max-width:1200px;margin:0 auto;padding:16px}
+.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px}
+.brand{font-weight:800;letter-spacing:.3px}
+.nav a{padding:8px 10px;border-radius:10px;color:var(--muted)}
+.nav a.active{color:#fff;background:var(--accent)}
+.grid{display:grid;grid-template-columns:260px 1fr 300px;gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+.card + .card{margin-top:12px}
+.small{font-size:12px;color:var(--muted)}
+.avatar{width:56px;height:56px;border-radius:50%;background:#111827;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.row{display:flex;gap:12px;align-items:center}
+.space-between{display:flex;justify-content:space-between;align-items:center}
+h1,h2,h3{margin:0 0 10px 0}
+h1{font-size:24px}
+h2{font-size:18px}
+h3{font-size:16px}
+hr{border:none;border-top:1px solid var(--border);margin:12px 0}
+
+.feed .post{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px}
+.feed .actions{display:flex;gap:12px;align-items:center;margin-top:8px}
+.badge{font-size:11px;border:1px solid var(--border);padding:4px 8px;border-radius:8px;color:var(--muted)}
+.list .item{padding:12px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.list .item + .item{margin-top:10px}
+
+@media (max-width: 1000px){
+  .grid{grid-template-columns:1fr}
+  .hide-mobile{display:none}
+}
+.badge.active{ background: var(--text); color:#fff; }
+.hidden{ display:none; }
+
+
+
+/* Accessibility improvements */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.skip-link{
+  position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;
+}
+.skip-link:focus{
+  position:fixed;left:16px;top:16px;width:auto;height:auto;background:#fff;border:2px solid var(--accent);
+  padding:8px 12px;border-radius:10px;z-index:1000;
+}
+
+
+/* --- Global Quick Menu (floating) --- */
+.quickmenu-btn{
+  position:fixed; right:20px; bottom:20px; width:56px; height:56px;
+  border-radius:50%; border:none; cursor:pointer;
+  background:#0e0e10; color:#fff; font-weight:800; font-size:18px;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+  z-index:9999;
+}
+.quickmenu-panel{
+  position:fixed; right:20px; bottom:84px; width:260px; max-height:70vh;
+  background:#fff; border:1px solid rgba(0,0,0,.1); border-radius:16px;
+  box-shadow:0 16px 40px rgba(0,0,0,.16); padding:10px; display:none; z-index:9999;
+}
+.quickmenu-panel.open{ display:block; }
+.quickmenu-header{ font-weight:800; padding:8px 10px; }
+.quickmenu-list{ list-style:none; margin:4px 0; padding:0; }
+.quickmenu-list li a{
+  display:flex; justify-content:space-between; align-items:center;
+  text-decoration:none; color:#0e0e10; padding:10px 12px; border-radius:10px;
+}
+.quickmenu-list li a:hover{ background:rgba(0,0,0,.05); }
+.quickmenu-footer{ padding:8px 10px; border-top:1px dashed rgba(0,0,0,.12); margin-top:6px; font-size:12px; color:#6b7280; }
+@media (max-width:640px){
+  .quickmenu-panel{ right:12px; left:12px; width:auto; }
+  .quickmenu-btn{ right:12px; bottom:12px; }
+}
+
+
+
+
+
+/* Header fixes */
+.site-header{position:sticky;top:0;background:#fff;border-bottom:1px solid rgba(0,0,0,.08);z-index:1000;}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap;}
+.brand{font-weight:800;font-size:24px;white-space:nowrap;}
+main{padding-top:14px;}
+/* Ensure cards and grids don't overlap */
+.container{max-width:1100px;margin:0 auto;padding:0 16px;}
+
+
+/* Simple toggle */
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;margin:8px 0;}
+.toggle label{font-weight:600;}
+.switch{position:relative;width:44px;height:26px;border-radius:999px;background:#e5e7eb;transition:.15s ease;flex:0 0 auto;}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.16);transition:.15s;}
+.switch.on{background:#111827;}
+.switch.on::after{left:21px;}
+/* Link cards */
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}
+.linkcard{display:block;text-decoration:none;padding:18px;}
+.linkcard h3{margin:4px 0 6px;}
+.linkcard:hover{box-shadow:0 8px 28px rgba(0,0,0,.08);transform:translateY(-2px);transition:.15s ease;}
+
+
+/* Floating FABs */
+.quickmenu-fab{
+  position:fixed; right:20px; bottom:20px; width:56px; height:56px;
+  border-radius:999px; background:#111827; color:#fff; border:none;
+  font-size:22px; line-height:1; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 10px 26px rgba(0,0,0,.25); z-index:10000;
+}
+.quickmenu-fab:hover{ transform:translateY(-1px); }
+.quickmenu-panel{ right:20px; bottom:84px; } /* ensure bottom-right alignment */
+
+/* === Modern UI refresh (2025 trends) === */
+/* Soothing colors, gentle contrast, and micro-interactions inspired by current design best practices */
+
+:root{
+  /* Overriding base palette for a warmer, softer look */
+  --bg: #f7f3ef;
+  --text: #2c3e50;
+  --muted: #6c757d;
+  --card: #ffffff;
+  --border: #e0e0e0;
+  --accent: #6366f1;
+  --radius: 16px;
+  --shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+/* Global element tweaks */
+body, html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+a {
+  transition: color 0.2s ease;
+}
+a:hover {
+  color: var(--accent);
+}
+
+/* Card improvements */
+.card {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(0,0,0,0.12);
+}
+
+/* Buttons */
+button {
+  border-radius: var(--radius);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+button.ghost {
+  background: #fff;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+button.ghost:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Navigation interactions */
+.nav a:hover {
+  background: rgba(99,102,241,0.1);
+  color: var(--accent);
+}
+
+/* Tag styling */
+.tag {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(99,102,241,0.05);
+}
+/* ----- Minimal, non-invasive polish (paste at EOF of style.css) ----- */
+
+/* Keep your visual theme — just make primary actions feel clearer */
+button.primary, button:not(.ghost) {
+  background: var(--text);         /* keeps your dark command look */
+  color: #fff;
+  border-color: rgba(0,0,0,0.06);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+button.primary:hover, button:not(.ghost):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.10);
+}
+button.primary:focus, button:focus {
+  outline: 3px solid rgba(99,102,241,0.25);
+  outline-offset: 3px;
+}
+
+/* Thread hover + keyboard focus (non-invasive) */
+.thread:hover { background: rgba(99,102,241,0.05); }
+.thread:focus-within {
+  outline: 3px solid rgba(99,102,241,0.14);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+/* Keep tag/chip look but improve accessibility and focus affordance */
+.tag, .chip {
+  color: var(--accent);
+  background: rgba(99,102,241,0.06);
+  border-color: rgba(99,102,241,0.12);
+}
+.tag:focus, .chip:focus {
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.12);
+  outline: none;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

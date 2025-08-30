@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Vincula — a student bio network prototype (Profile, Forum, Chat)." />
+  <title>Vincula – Forum</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="config.js"></script>
+  <script src="apiClient.js"></script>
+  <script src="bootstrap.js"></script>
+  <script defer src="wireup.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="nav">
+    <div class="nav-inner container">
+      <div class="row"><span class="brand">Vincula</span></div>
+      <div class="row">
+        <a href="index.html" id="nav-home">Home</a>
+        <a href="profile.html" id="nav-profile">Profile</a>
+        <a href="forum.html" id="nav-forum">Forum</a>
+        <a href="chat.html" id="nav-chat">Chat</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="main">
+    <div class="card">
+      <div class="space-between">
+        <input id="forum-search" placeholder="Search discussions, questions, or #hashtags" />
+        <button class="ghost" id="clear-search">Clear</button>
+      </div>
+      <div style="margin-top:10px">
+        <!-- clickable hashtags -->
+        <button class="badge tag-chip" data-tag="genetics">#Genetics</button>
+        <button class="badge tag-chip" data-tag="crispr">#CRISPR</button>
+        <button class="badge tag-chip" data-tag="proteomics">#Proteomics</button>
+        <button class="badge tag-chip" data-tag="neuro">#Neuro</button>
+        <button class="badge tag-chip" data-tag="foodtech">#FoodTech</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Start a Discussion</h2>
+      <textarea rows="4" placeholder="Ask a question or share an idea. Use #tags..."></textarea>
+      <div class="space-between" style="margin-top:8px">
+        <div class="small">Guidelines: be respectful, cite sources.</div>
+        <button class="ghost">Post</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Trending</h2>
+      <div id="forum-empty" class="small hidden" style="margin-top:6px">No matching threads.</div>
+      <div class="list" id="forum-list" style="margin-top:10px">
+        <!-- add data-tags (comma separated) so filters can work -->
+        <div class="item" data-tags="crispr,ethics,genetics"
+             data-text="Ethical boundaries of CRISPR in human embryos">
+          <div style="font-weight:700">Ethical boundaries of #CRISPR in human embryos</div>
+          <div class="small">Started by Alice • 23 replies • 1h ago</div>
+        </div>
+
+        <div class="item" data-tags="proteomics,bioinformatics"
+             data-text="Best pipelines for proteomics data analysis">
+          <div style="font-weight:700">Best pipelines for #Proteomics data analysis</div>
+          <div class="small">Started by Dev • 12 replies • 3h ago</div>
+        </div>
+
+        <div class="item" data-tags="singlecell,genomics,methods"
+             data-text="Any good references on single-cell sequencing">
+          <div style="font-weight:700">Any good references on single-cell sequencing?</div>
+          <div class="small">Started by Zara • 7 replies • 1d ago</div>
+        </div>
+      </div>
+    
+    <div class="card" style="margin-top:10px"><form id="thread-form"><input id="thread-title" placeholder="Start a topic…" /><textarea id="thread-body" placeholder="Describe your topic…" style="margin-top:8px;height:80px"></textarea><div style="text-align:right;margin-top:8px"><button class="ghost" type="submit">Post</button></div></form></div>
+    <div id="thread-list" class="card" style="margin-top:10px"></div>
+
+    </div>
+  </div>
+  <script defer src="forum.js"></script>
+</body>
+</html>

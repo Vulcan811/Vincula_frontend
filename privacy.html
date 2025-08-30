@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Vincula – Privacy</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="config.js"></script>
+  <script src="apiClient.js"></script>
+  <script src="mockClient.js"></script>
+  <script src="bootstrap.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container flex between center">
+    <a class="brand" href="index.html">VINCULA</a>
+    <nav class="nav">
+      <a href="index.html" id="nav-home">Home</a>
+      <a href="profile.html" id="nav-profile">Profile</a>
+      <a href="forum.html" id="nav-forum">Forum</a>
+      <a href="chat.html" id="nav-chat">Chat</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" style="padding:24px 0 80px">
+  <div class="settings-layout">
+    <aside class="settings-sidebar">
+      <h3>Settings</h3>
+      <ul class="menu-list">
+        <li><a class="" href="settings.html">Overview</a></li>
+        <li><a class="" href="account.html">Account</a></li>
+        <li><a class="" href="appearance.html">Appearance</a></li>
+        <li><a class="" href="visibility.html">Profile visibility</a></li>
+        <li><a class="" href="notifications.html">Notifications</a></li>
+        <li><a class="" href="posts.html">Your posts</a></li>
+        <li><a class="active" href="privacy.html">Privacy</a></li>
+        <li><a class="" href="edit-profile.html">Edit profile</a></li>
+        <!-- sign out removed; handled via Quick Menu -->
+      </ul>
+    </aside>
+    <section class="settings-content">
+      <div class="card">
+        <h1 style="margin:0 0 8px">Privacy</h1>
+        
+<p class="small">This is a demo privacy page. Describe what data is collected, how it's used, retention, and user controls.</p>
+<div class="list" style="margin-top:12px">
+  <div class="item"><strong>Data we collect</strong><div>Profile details, posts, messages (mock).</div></div>
+  <div class="item"><strong>How we use it</strong><div>To provide networking features and improve the service.</div></div>
+  <div class="item"><strong>Your controls</strong><div>Change visibility in Settings, request export or deletion.</div></div>
+</div>
+
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- sign-out script removed; handled via Quick Menu -->
+<script defer src="wireup.js"></script>
+<script defer src="script.js"></script>
+  <script defer src="menu.js"></script>
+</body>
+</html>

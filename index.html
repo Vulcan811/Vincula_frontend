@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Vincula — a student bio network prototype (Profile, Forum, Chat)." />
+  <title>Vincula – Landing</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="config.js"></script>
+  <script src="apiClient.js"></script>
+  <script src="bootstrap.js"></script>
+  <script defer src="wireup.js"></script>
+  <script defer src="script.js"></script>
+  <script defer src="feed.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  
+<div class="nav">
+  <div class="nav-inner container">
+    <div class="row">
+      <span class="brand">Vincula</span>
+    </div>
+    <div class="row">
+      <a href="index.html" id="nav-home">Home</a>
+      <a href="profile.html" id="nav-profile">Profile</a>
+      <a href="forum.html" id="nav-forum">Forum</a>
+      <a href="chat.html" id="nav-chat">Chat</a>
+    </div>
+  </div>
+</div>
+
+  <div class="container" id="main">
+    <div class="grid">
+      <!-- LEFT: Profile Summary -->
+      <aside>
+        <div class="card">
+          <div class="row">
+            <div class="avatar">YU</div>
+            <div>
+              <div style="font-weight:700">Your Name</div>
+              <div class="small">Biomedical Science • Delhi University</div>
+            </div>
+          </div>
+          <div style="margin-top:10px">
+            <span class="tag">Genetics</span>
+            <span class="tag">SyntheticBio</span>
+            <span class="tag">AIinBio</span>
+          </div>
+          <hr />
+          <a href="profile.html"><button style="width:100%">Edit / View Profile</button></a>
+        </div>
+
+        <div class="card">
+          <h3>Publications & Projects</h3>
+          <div class="list" style="margin-top:10px">
+            <div class="item">CRISPR in Genetic Therapy</div>
+            <div class="item">Proteomics Data Analysis</div>
+            <div class="item">FoodTech Innovation Project</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Achievements</h3>
+          <div class="list" style="margin-top:10px">
+            <div class="item">Published Research</div>
+            <div class="item">Open Source Contributor</div>
+            <div class="item">Lab Project Leader</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MIDDLE: Feed -->
+      <main>
+        <div class="card">
+          <form id="feed-form" aria-label="Create post">
+            <input id="compose-input" placeholder="Share your thoughts, discoveries, or questions..." />
+            <div class="space-between" style="margin-top:10px">
+              <div class="small">Tip: Use #tags to organize topics</div>
+              <button class="ghost" type="submit" id="compose-submit">Post</button>
+            </div>
+          </form>
+          <div id="feed-container"></div>
+        </div>
+
+  <!-- Feed will be rendered dynamically in #feed-container -->
+      </main>
+
+      <!-- RIGHT: Recommended + Chat -->
+      <aside class="hide-mobile">
+        <div class="card">
+          <h3>Recommended Connections</h3>
+          <div class="list" style="margin-top:10px">
+            <div class="item space-between">
+              <div>
+                <div style="font-weight:600">Mark Robinson</div>
+                <div class="small">Common: Genetics, CRISPR</div>
+              </div>
+              <button data-state="disconnected" class="ghost connect-btn">Connect</button>
+            </div>
+            <div class="item space-between">
+              <div>
+                <div style="font-weight:600">Linda Scott</div>
+                <div class="small">Common: Institution, Bioinformatics</div>
+              </div>
+              <button data-state="disconnected" class="ghost connect-btn">Connect</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Chat</h3>
+          <div class="small" style="margin-top:6px">Select a connection to start chatting…</div>
+        </div>
+      </aside>
+    
+    
+
+    </div>
+  </div>
+  
+</body>
+</html>
+

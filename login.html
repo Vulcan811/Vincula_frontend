@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Vincula • Log In</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>/* --- Auth/Profile pages (lightweight, consistent with site) --- */
+.site-header{background:#fff;border-bottom:1px solid rgba(0,0,0,.06);position:sticky;top:0}
+.brand{font-weight:800;font-size:28px;letter-spacing:.3px;text-decoration:none;color:#0e0e10}
+.nav a{padding:8px 10px;border-radius:8px;text-decoration:none;color:#0e0e10}
+.nav a:hover{background:rgba(0,0,0,.05)}
+.auth-grid{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center;padding:40px 0}
+.auth-card{background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:14px;padding:28px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.auth-title{font-size:28px;font-weight:800;margin:0 0 16px}
+.auth-sub{color:#6b7280;margin-bottom:24px}
+.input{width:100%;padding:12px 14px;border:1px solid rgba(0,0,0,.12);border-radius:10px;font-size:15px;background:#fff}
+.input:focus{outline:0;border-color:#111827;box-shadow:0 0 0 3px rgba(17,24,39,.08)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{display:inline-block;padding:12px 14px;border-radius:12px;border:1px solid #111827;background:#111827;color:#fff;font-weight:600;text-decoration:none;text-align:center}
+.btn.secondary{background:#fff;color:#111827}
+.btn.block{display:block;width:100%}
+.muted{color:#6b7280}
+.hr{height:1px;background:rgba(0,0,0,.08);margin:18px 0}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid rgba(0,0,0,.12);font-size:12px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{padding:8px 12px;border:1px solid rgba(0,0,0,.12);border-radius:10px;background:#fff;cursor:pointer}
+.tab.active{background:#111827;color:#fff;border-color:#111827}
+.form-grid{display:grid;gap:14px}
+.helper{font-size:12px;color:#6b7280}
+footer.small{padding:20px 0;color:#6b7280;text-align:center}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.flex{display:flex}.between{justify-content:space-between}.center{align-items:center}
+label{font-weight:600;font-size:14px;margin-bottom:6px;display:block}
+small.note{display:block;margin-top:6px;color:#6b7280}
+</style>
+</head>
+<body>
+  <header class="site-header">
+  <div class="container flex between center">
+    <a class="brand" href="index.html">VINCULA</a>
+    <nav class="nav">
+      <a href="about.html">About</a>
+      <a href="help.html">Help</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="container auth-grid">
+    <section>
+      <h1 class="auth-title">Where Students Connect and Collaborate</h1>
+      <p class="auth-sub">Log in to join projects, find mentors, and connect with professors and peers.</p>
+      <ul class="muted">
+        <li class="badge">Mentorships & internships</li>
+        <li class="badge">Research collaboration</li>
+        <li class="badge">Student community</li>
+      </ul>
+    </section>
+
+    <aside class="auth-card">
+      <h2 class="auth-title" style="font-size:22px">Ready to Join?</h2>
+      <form id="login-form" class="form-grid">
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" class="input" placeholder="you@university.edu" required />
+        </div>
+        <div>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" class="input" placeholder="••••••••" required />
+        </div>
+        <button class="btn block" type="submit">Log In</button>
+        <div class="hr"></div>
+        <button class="btn block secondary" type="button" id="google-login">Continue with Google</button>
+        <p class="muted" style="margin-top:10px">No account? <a href="signup.html">Sign up</a></p>
+      </form>
+    </aside>
+  </main>
+  <footer class="container small">© 2025 Vincula</footer>
+
+  <script>
+    document.getElementById('login-form').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      // TODO: replace with real API call; for now just go to profile
+      window.location.href = 'profile-setup.html';
+    });
+    document.getElementById('google-login').addEventListener('click', ()=>{
+      alert('Google OAuth goes here. Your backend dev can wire this using openapi.yaml.');
+    });
+  </script>
+  <script defer src="menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Vincula – Profile visibility</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="config.js"></script>
+  <script src="apiClient.js"></script>
+  <script src="mockClient.js"></script>
+  <script src="bootstrap.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container flex between center">
+    <a class="brand" href="index.html">VINCULA</a>
+    <nav class="nav">
+      <a href="index.html" id="nav-home">Home</a>
+      <a href="profile.html" id="nav-profile">Profile</a>
+      <a href="forum.html" id="nav-forum">Forum</a>
+      <a href="chat.html" id="nav-chat">Chat</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" style="padding:24px 0 80px">
+  <div class="settings-layout">
+    <aside class="settings-sidebar">
+      <h3>Settings</h3>
+      <ul class="menu-list">
+        <li><a class="" href="settings.html">Overview</a></li>
+        <li><a class="" href="account.html">Account</a></li>
+        <li><a class="" href="appearance.html">Appearance</a></li>
+        <li><a class="active" href="visibility.html">Profile visibility</a></li>
+        <li><a class="" href="notifications.html">Notifications</a></li>
+        <li><a class="" href="posts.html">Your posts</a></li>
+        <li><a class="" href="privacy.html">Privacy</a></li>
+        <li><a class="" href="edit-profile.html">Edit profile</a></li>
+      </ul>
+    </aside>
+    <section class="settings-content">
+      <div class="card">
+        <h1 style="margin:0 0 8px">Profile visibility</h1>
+        
+<p class="small">Control who can see your profile.</p>
+<div class="form-row">
+  <div>
+    <label>Visibility</label>
+    <select class="input" id="v_vis">
+      <option value="public">Public</option>
+      <option value="students">Students only</option>
+      <option value="connections">Connections only</option>
+      <option value="private">Private</option>
+    </select>
+  </div>
+  <div style="display:flex;align-items:flex-end">
+    <button class="btn" id="v_save">Save</button>
+  </div>
+</div>
+<script>
+(function(){
+  var s = JSON.parse(localStorage.getItem('vincula_settings')||'{}');
+  document.getElementById('v_vis').value = s.visibility || 'public';
+  document.getElementById('v_save').addEventListener('click', function(){
+    var st = JSON.parse(localStorage.getItem('vincula_settings')||'{}');
+    st.visibility = document.getElementById('v_vis').value;
+    localStorage.setItem('vincula_settings', JSON.stringify(st));
+    alert('Visibility updated');
+  });
+})();
+</script>
+
+      </div>
+    </section>
+  </div>
+</main>
+
+<script defer src="wireup.js"></script>
+<script defer src="script.js"></script>
+  <script defer src="menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Vincula – Settings</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="config.js"></script>
+  <script src="apiClient.js"></script>
+  <script src="mockClient.js"></script>
+  <script src="bootstrap.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container flex between center">
+    <a class="brand" href="index.html">VINCULA</a>
+    <nav class="nav">
+      <a href="index.html" id="nav-home">Home</a>
+      <a href="profile.html" id="nav-profile">Profile</a>
+      <a href="forum.html" id="nav-forum">Forum</a>
+      <a href="chat.html" id="nav-chat">Chat</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" style="padding:24px 0 80px">
+  <div class="settings-layout">
+    <aside class="settings-sidebar">
+      <h3>Settings</h3>
+      <ul class="menu-list">
+        <li><a class="active" href="settings.html">Overview</a></li>
+        <li><a class="" href="account.html">Account</a></li>
+        <li><a class="" href="appearance.html">Appearance</a></li>
+        <li><a class="" href="visibility.html">Profile visibility</a></li>
+        <li><a class="" href="notifications.html">Notifications</a></li>
+        <li><a class="" href="posts.html">Your posts</a></li>
+        <li><a class="" href="privacy.html">Privacy</a></li>
+        <li><a class="" href="edit-profile.html">Edit profile</a></li>
+      </ul>
+    </aside>
+    <section class="settings-content">
+      <div class="card">
+        <h1 style="margin:0 0 8px">Settings</h1>
+        <p class="small">Manage your account, privacy, notifications, appearance, and more. Use the sidebar to jump to a section.</p>
+<div class="form-row" style="margin-top:16px">
+  <div>
+    <label>Full name</label>
+    <input class="input" id="s_full" placeholder="Your name"/>
+  </div>
+  <div>
+    <label>Email</label>
+    <input class="input" id="s_email" type="email" placeholder="you@example.com"/>
+  </div>
+</div>
+<div class="form-row">
+  <div>
+    <label>Theme</label>
+    <select class="input" id="s_theme">
+      <option value="system">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+  <div>
+    <label>Profile visibility</label>
+    <select class="input" id="s_vis">
+      <option value="public">Public</option>
+      <option value="students">Students only</option>
+      <option value="connections">Connections only</option>
+      <option value="private">Private</option>
+    </select>
+  </div>
+</div>
+<div class="form-row">
+  <div>
+    <label>Notifications</label>
+    <select class="input" id="s_notif">
+      <option value="all">All activity</option>
+      <option value="mentions">Mentions only</option>
+      <option value="none">None</option>
+    </select>
+  </div>
+  <div style="display:flex;align-items:flex-end">
+    <button class="btn" id="s_save">Save settings</button>
+  </div>
+</div>
+<script>
+(function(){
+  function load(){
+    try{
+      const s = JSON.parse(localStorage.getItem('vincula_settings')||'{}');
+      document.getElementById('s_full').value = s.full_name||'';
+      document.getElementById('s_email').value = s.email||'';
+      document.getElementById('s_vis').value = s.visibility||'public';
+      document.getElementById('s_notif').value = s.notifications||'all';
+      const theme = localStorage.getItem('vincula_theme')||'system';
+      document.getElementById('s_theme').value = theme;
+    }catch(e){}
+  }
+  function applyTheme(t){
+    if (t==='dark' || (t==='system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)){
+      document.documentElement.setAttribute('data-theme','dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  }
+  document.getElementById('s_save').addEventListener('click', function(){
+    const data = {
+      full_name: document.getElementById('s_full').value,
+      email: document.getElementById('s_email').value,
+      visibility: document.getElementById('s_vis').value,
+      notifications: document.getElementById('s_notif').value
+    };
+    localStorage.setItem('vincula_settings', JSON.stringify(data));
+    const theme = document.getElementById('s_theme').value;
+    localStorage.setItem('vincula_theme', theme);
+    applyTheme(theme);
+    alert('Settings saved');
+  });
+  load();
+})();
+</script>
+
+      </div>
+    </section>
+  </div>
+
+  <section class="container" style="padding-bottom:40px">
+    <div class="settings-grid">
+      <a class="card linkcard" href="account.html"><h3>Account</h3><p class="muted">Email, password, sessions</p></a>
+      <a class="card linkcard" href="appearance.html"><h3>Appearance</h3><p class="muted">Light/Dark theme</p></a>
+      <a class="card linkcard" href="visibility.html"><h3>Profile Visibility</h3><p class="muted">Who can see your profile</p></a>
+      <a class="card linkcard" href="notifications.html"><h3>Notifications</h3><p class="muted">Email & in-app</p></a>
+      <a class="card linkcard" href="posts.html"><h3>Your Posts</h3><p class="muted">Manage your posts</p></a>
+      <a class="card linkcard" href="privacy.html"><h3>Privacy</h3><p class="muted">Data & permissions</p></a>
+      <a class="card linkcard" href="edit-profile.html"><h3>Edit Profile</h3><p class="muted">Name, bio, links</p></a>
+    </div>
+  </section>
+</main>
+
+
+<!-- sign-out script removed; handled via Quick Menu -->
+<script defer src="wireup.js"></script>
+<script defer src="script.js"></script>
+  <script defer src="menu.js"></script>
+</body>
+</html>

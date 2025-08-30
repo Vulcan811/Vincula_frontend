@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vincula – Thread</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="config.js"></script>
+  <script src="apiClient.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main</a>
+  <div class="nav">
+    <div class="nav-inner container">
+      <div class="row"><span class="brand">Vincula</span></div>
+      <div class="row">
+        <a href="index.html">Home</a>
+        <a href="forum.html" class="active">Forum</a>
+        <a href="chat.html">Chat</a>
+      </div>
+    </div>
+  </div>
+  <div class="container" id="main">
+    <div class="card" id="thread-card">
+      <div class="space-between">
+        <h1 id="t-title" style="margin:0">Loading…</h1>
+        <button id="t-like" class="ghost" title="Like">▲ <span id="t-likes">0</span></button>
+      </div>
+      <div class="small" id="t-meta"></div>
+      <div id="t-body" style="margin-top:10px"></div>
+      <div id="t-tags" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">Replies</h2>
+      <div id="r-list" class="list" style="margin-top:10px"></div>
+      <div id="r-empty" class="small hidden">No replies yet.</div>
+      <form id="r-form" style="margin-top:12px">
+        <textarea id="r-text" rows="3" placeholder="Write a reply…" required></textarea>
+        <div class="space-between" style="margin-top:8px">
+          <div class="small">Be respectful. No spam.</div>
+          <button class="ghost" type="submit">Reply</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script defer src="thread.js"></script>
+</body>
+</html>
